@@ -1,0 +1,120 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="description" content="Cosmestetik: estética y bienestar en el Valle de los Chillos." />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600;700&family=Inter:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <title>Tratamientos | Cosmestetik</title>
+
+    <link rel="stylesheet" href="style.css" />
+
+    <script defer src="sitio.js"></script>
+    <script defer src="tratamientos.js"></script>
+    <script defer src="catalogo.js"></script>
+  </head>
+  <body class="publico">
+    <header class="site-header">
+      <div class="nav-wrap">
+        <a class="brand brand-lockup" href="index.html" aria-label="Cosmestétik BOOKING, inicio"
+          ><svg class="brand-symbol" viewBox="0 0 48 58" aria-hidden="true" focusable="false">
+            <path d="M24 2C18 10 7 18 7 31a17 17 0 0 0 34 0C41 18 30 10 24 2Z" />
+            <path d="M24 12c-4 6-11 12-11 21a11 11 0 0 0 22 0c0-9-7-15-11-21Z" />
+            <path d="M12 26c2 7 8 9 12 17 4-8 10-10 12-17M24 43v6" /></svg
+          ><span class="brand-text"
+            ><span class="brand-name"><span>COSME</span><span>STÉTIK</span></span
+            ><span class="brand-subtitle">BOOKING</span></span
+          ></a
+        >
+
+        <nav class="desktop-nav" aria-label="Principal">
+          <a href="index.html">Inicio</a>
+          <a aria-current="page" href="tratamientos.html">Tratamientos</a>
+          <a href="promociones.html">Promociones</a>
+          <a href="nosotros.html">Nosotros</a>
+          <a href="index.html#contacto">Contacto</a>
+        </nav>
+        <a class="button main-cta" href="reservar.html"
+          >Reservar cita <span aria-hidden="true">↗</span></a
+        >
+
+        <details class="mobile-nav">
+          <summary><span aria-hidden="true"></span>Menú</summary>
+          <nav aria-label="Principal">
+            <a href="index.html">Inicio</a>
+            <a aria-current="page" href="tratamientos.html">Tratamientos</a>
+            <a href="promociones.html">Promociones</a>
+            <a href="nosotros.html">Nosotros</a>
+            <a href="index.html#contacto">Contacto</a>
+            <a class="button main-cta" href="reservar.html"
+              >Reservar cita <span aria-hidden="true">↗</span></a
+            >
+          </nav>
+        </details>
+      </div>
+    </header>
+    <main id="inicio">
+      <section class="container catalog">
+        <div class="section-heading">
+          <div>
+            <p class="eyebrow">Nuestras especialidades</p>
+
+            <h1>Todos los <em>tratamientos.</em></h1>
+          </div>
+
+          <p>
+            Elige una categoría o revisa todos los tratamientos. Los precios son de demostración y están
+            sujetos a confirmación.
+          </p>
+        </div>
+
+        <div class="filters" role="group" aria-label="Filtrar tratamientos"></div>
+
+        <p id="resultado" role="status"></p>
+        <div class="service-grid"></div>
+
+        <noscript>Activa JavaScript para consultar los tratamientos.</noscript>
+      </section>
+    </main>
+    <footer class="footer">
+      <div class="container footer-grid">
+        <div>
+          <a class="brand brand-lockup" href="index.html" aria-label="Cosmestétik BOOKING, inicio"
+            ><svg class="brand-symbol" viewBox="0 0 48 58" aria-hidden="true" focusable="false">
+              <path d="M24 2C18 10 7 18 7 31a17 17 0 0 0 34 0C41 18 30 10 24 2Z" />
+              <path d="M24 12c-4 6-11 12-11 21a11 11 0 0 0 22 0c0-9-7-15-11-21Z" />
+              <path d="M12 26c2 7 8 9 12 17 4-8 10-10 12-17M24 43v6" /></svg
+            ><span class="brand-text"
+              ><span class="brand-name"><span>COSME</span><span>STÉTIK</span></span
+              ><span class="brand-subtitle">BOOKING</span></span
+            ></a
+          >
+          <p>Un espacio para cuidar de ti,<br />con calma y dedicación.</p>
+        </div>
+        <div>
+          <h3>Explora</h3>
+          <a href="tratamientos.html">Tratamientos</a><a href="promociones.html">Promociones</a
+          ><a href="nosotros.html">Nosotros</a><a href="reservar.html">Reservar una cita</a>
+        </div>
+        <div>
+          <h3>Encuéntranos</h3>
+          <p>Valle de los Chillos, Ecuador</p>
+          <a href="index.html#contacto">Información de contacto</a>
+        </div>
+        <div>
+          <h3>Información</h3>
+          <p>Política de privacidad <small>· próximamente</small></p>
+          <p>Política de cancelación <small>· próximamente</small></p>
+        </div>
+      </div>
+      <div class="container footer-bottom">
+        <span>© 2026 Cosmestetik. Todos los derechos reservados.</span><span>Un momento para ti.</span>
+      </div>
+    </footer>
+  </body>
+</html>

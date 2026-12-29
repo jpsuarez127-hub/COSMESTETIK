@@ -1,6 +1,3 @@
-// Para activar el envío, escribe aquí el WhatsApp del negocio (593XXXXXXXXX, sin + ni espacios).
-const NUMERO = '';
-const activo = /^593\d{9}$/.test(NUMERO);
 const horarios = ['09:00', '10:00', '11:00', '12:00', '14:00', '15:00', '16:00', '17:00'];
 const buscar = (selector) => document.querySelector(selector);
 const pasos = Array.from(document.querySelectorAll('.step'));
@@ -31,8 +28,7 @@ const mesDe = (iso) => new Date(iso.slice(0, 7) + '-01T12:00:00Z');
 let mes = mesDe(ahora().fecha);
 let tratamiento, fecha, hora;
 
-buscar('#aviso').hidden = activo;
-buscar('#inactivo').hidden = activo;
+buscar('#aviso').hidden = false;
 
 function ir(elemento, foco = elemento.querySelector('h2')) {
   foco.focus({ preventScroll: true });
@@ -186,16 +182,14 @@ function validar() {
   limpiarAviso();
   return true;
 }
-function datos() {
+function datosResumen() {
   return [
-    ['Tratamiento', tratamiento.nombre, 'tratamiento'],
-    ['Precio', precioUSD(tratamiento.precio), 'tratamiento'],
-    ['Duración', tratamiento.minutos + ' min', 'tratamiento'],
-    ['Fecha', fechaLarga(fecha), 'fecha'],
-    ['Hora', hora, 'hora'],
-    ['Nombre', buscar('#nombre').value.trim(), 'datos'],
-    ['Apellido', buscar('#apellido').value.trim(), 'datos'],
-    ['Comentarios', buscar('#comentarios').value.trim() || 'Sin comentarios', 'datos'],
+    ['Tratamiento', tratamiento.nombre, 'tratamiento', true],
+    ['Nombre y apellido', buscar('#nombre').value.trim() + ' ' + buscar('#apellido').value.trim(), 'datos', true],
+    ['Precio', precioUSD(tratamiento.precio), 'tratamiento', false],
+    ['Fecha', fechaLarga(fecha), 'fecha', true],
+    ['Hora', hora, 'hora', true],
+    ['Duración', tratamiento.minutos + ' min', 'tratamiento', false],
   ];
 }
 buscar('#datos').oninput = () => {
@@ -207,12 +201,14 @@ buscar('#reserva').onsubmit = (evento) => {
   if (!validar()) return;
   const detalle = buscar('#detalle');
   detalle.replaceChildren();
-  for (const [etiqueta, valor, paso] of datos()) {
+  for (const [etiqueta, valor, paso, editable] of datosResumen()) {
+    const grupo = document.createElement('div');
+    grupo.className = 'detalle-item' + (['Tratamiento', 'Nombre y apellido'].includes(etiqueta) ? ' detalle-completo' : '');
     const dt = document.createElement('dt');
     const dd = document.createElement('dd');
     dt.textContent = etiqueta;
     dd.textContent = valor;
-    if (['Tratamiento', 'Fecha', 'Hora', 'Nombre'].includes(etiqueta)) {
+    if (editable) {
       const cambiar = document.createElement('button');
       cambiar.type = 'button';
       cambiar.textContent = 'Cambiar';
@@ -227,23 +223,10 @@ buscar('#reserva').onsubmit = (evento) => {
       };
       dt.append(cambiar);
     }
-    detalle.append(dt, dd);
+    grupo.append(dt, dd);
+    detalle.append(grupo);
   }
   avanzar('resumen');
-};
-buscar('#enviar').onclick = () => {
-  if (!validar()) return;
-  if (!activo) {
-    const mensaje = buscar('#inactivo');
-    mensaje.tabIndex = -1;
-    ir(mensaje, mensaje);
-    return;
-  }
-  const texto = [
-    'Hola, quisiera solicitar una cita en Cosmestetik.',
-    ...datos().map(([clave, valor]) => clave + ': ' + valor),
-  ].join('\n');
-  location.href = 'https://wa.me/' + NUMERO + '?text=' + encodeURIComponent(texto);
 };
 const inicial = tratamientos.find((t) => String(t.id) === solicitado);
 if (inicial) elegirTratamiento(inicial);

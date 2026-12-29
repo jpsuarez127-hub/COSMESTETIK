@@ -82,7 +82,7 @@
             <div class="times" role="group" aria-label="Horarios"></div>
 
             <p class="note">
-              Hora de Ecuador continental. Te confirmaremos la disponibilidad por WhatsApp.
+              Hora de Ecuador continental. La disponibilidad deberá confirmarse.
             </p>
           </section>
           <section id="datos" class="step" aria-labelledby="titulo-datos" hidden>
@@ -103,17 +103,14 @@
                 maxlength="80"
             /></label>
 
-            <label
-              >Comentarios (opcional)<textarea
-                id="comentarios"
-                name="comentarios"
-                rows="3"
-                maxlength="500"
-              ></textarea>
-            </label>
-
+            <details class="comentarios-opcionales">
+              <summary>Agregar comentarios (opcional)</summary>
+              <label for="comentarios">Comentarios</label>
+              <textarea id="comentarios" name="comentarios" rows="2" maxlength="500"></textarea>
+            </details>
+            <p class="siguiente-paso">Después de escribir tus datos, toca el botón para revisar tu cita.</p>
             <button class="button main-cta" type="submit">
-              Continuar <span aria-hidden="true">↓</span>
+              Continuar para revisar mi cita <span aria-hidden="true">↓</span>
             </button>
           </section>
           <section id="resumen" class="step" aria-labelledby="titulo-resumen" hidden>
@@ -123,13 +120,11 @@
 
             <dl id="detalle"></dl>
 
-            <button type="button" class="button main-cta" id="enviar">
-              Enviar mi cita por WhatsApp
+            <button type="button" class="button main-cta" id="enviar" disabled>
+              Enviar mi cita
             </button>
 
-            <p>Se abrirá WhatsApp. Toca Enviar. Tu cita queda confirmada cuando te respondamos.</p>
-
-            <p id="inactivo" class="notice" role="status" hidden>Las reservas aún no están activas.</p>
+            <p id="inactivo" class="notice" role="status">El envío estará disponible cuando se conecte el sistema de reservas.</p>
           </section>
         </form>
       </div>

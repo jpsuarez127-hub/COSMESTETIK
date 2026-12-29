@@ -1113,3 +1113,17 @@ textarea {
 #detalle dd{font-size:16px;line-height:1.35;overflow-wrap:anywhere;padding-bottom:9px}
 #detalle dt button{font-size:14px;min-height:40px}
 #resumen .notice{font-size:15px;line-height:1.45}
+
+/* Cabecera móvil: marca central más clara y enlaces alineados sin perder espacio táctil. */
+@media (max-width:700px){
+  .publico .nav-wrap{width:100%;padding:2px 10px;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);gap:2px;min-height:92px}
+  .publico .nav-side{gap:0}
+  .publico .nav-side a{min-height:44px;font-size:14px;font-weight:700;white-space:nowrap}
+  .publico .nav-side-right{align-items:flex-end}
+  .publico .nav-wrap > .brand-lockup{display:flex;flex-direction:column;justify-content:center;gap:2px;min-height:84px}
+  .publico .nav-wrap > .brand-lockup .brand-symbol{width:23px;height:27px}
+  .publico .nav-wrap > .brand-lockup .brand-text{align-items:center;gap:3px}
+  .publico .nav-wrap > .brand-lockup .brand-name{font-size:clamp(13px,4vw,18px);letter-spacing:-.065em}
+  .publico .nav-wrap > .brand-lockup .brand-subtitle{font-size:8px;letter-spacing:.18em}
+  .publico .hero{min-height:calc(100svh - 92px)}
+}
